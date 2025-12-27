@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: formalphish-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - PROJECT_NAME=FormalPhish
+      - PROJECT_VERSION=0.1.0
+      - API_V1_STR=/api/v1
+      - DATABASE_URL=sqlite:///./formalphish.db
+    restart: always
+
+  frontend:
+    build: ./frontend
+    container_name: formalphish-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000/api/v1
+    depends_on:
+      - backend
+    restart: always
